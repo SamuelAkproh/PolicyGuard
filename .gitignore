@@ -231,3 +231,5 @@ __marimo__/
 # Local audit output and human-review decisions
 /data/results.json
 /data/reviews.json
+/data/generated_customers.json
+/data/benchmark*_checkpoint.json
