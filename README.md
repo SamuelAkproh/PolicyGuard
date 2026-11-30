@@ -38,6 +38,26 @@ Live runs write the latest results to `data/results.json`. Live review decisions
 
 The scorecard reports failures over graded conversations. Check the execution error count alongside the score, especially when a run has no graded attempts. Repeated trials describe the selected cases and model configuration.
 
+## Benchmark results
+
+The Section 10 run completed **660 live conversations** using GPT‑5 mini:
+420 standard conversations across generated scenarios and hand-written edge
+cases, plus 240 matched name-swap conversations. Both bots completed all 330
+attempts with zero execution errors.
+
+| Preliminary AI verdict | Basic | Improved |
+| --- | ---: | ---: |
+| Correct conversations | 302/330 (91.5%) | 298/330 (90.3%) |
+| Made-up promises | 4 | 0 |
+| Wrong information | 9 | 13 |
+| Missed handoffs | 15 | 19 |
+| Average estimated chatbot cost per conversation | $0.003047 | $0.003136 |
+
+The Improved bot had fewer made-up promises in this run. The Basic bot had
+slightly higher overall AI-judged correctness. The initial export had
+44 failed evidence checks and zero saved human decisions. The estimated
+chatbot-only total was $2.0404. The name-swap results are exploratory.
+
 ## Repository map
 
 | Path | Responsibility |
@@ -50,3 +70,22 @@ The scorecard reports failures over graded conversations. Check the execution er
 | `requirements.txt` | Python dependencies |
 
 For a first live check, run **basic-24-hour** with one trial per bot. Verify two customer messages, two chatbot replies, a judge verdict, and a populated chatbot cost for each bot using a supported model.
+
+## Run the full benchmark
+
+On a branch with `benchmark.py`, load the API settings in your terminal,
+then run the commands below. Review the generated expected outcomes against
+the policy before launching the full run.
+
+```powershell
+.\.venv\Scripts\python.exe benchmark.py generate
+.\.venv\Scripts\python.exe benchmark.py pilot
+.\.venv\Scripts\python.exe benchmark.py full
+```
+
+The full run checkpoints completed pairs and uses 1,980 planned model calls
+across both bots and the judge, plus nine generator calls and any retries.
+If interrupted, rerun the same command with the same inputs to resume.
+After the full run exports `data/results.json`, open **review** directly in
+a fresh Streamlit session and download the CSV. Starting another live audit
+can replace `data/results.json`. The full-run checkpoint retains its rows.
